@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lab="using:SimuLab" x:Class="SimuLab.MainWindow" Width="940" Height="810" Title="SimuLab • Virtual console" Background="#101A2A">
+<ScrollViewer><StackPanel Margin="26" Spacing="14">
+<TextBlock FontSize="24" FontWeight="Bold">SimuLab / Virtual console</TextBlock>
+<TextBox Text="{Binding Address}"/>
+<TextBlock Text="{Binding Status}" TextWrapping="Wrap"/>
+<TextBlock Foreground="Orange" Text="{Binding Notification}" TextWrapping="Wrap"/>
+<Grid ColumnDefinitions="*,*" ColumnSpacing="24">
+<StackPanel Spacing="12">
+<TextBlock>Instrument</TextBlock>
+<ComboBox ItemsSource="{Binding Names}" SelectedItem="{Binding Selected}" HorizontalAlignment="Stretch"/>
+<Button Command="{Binding ToggleCommand}">Connect / disconnect</Button>
+<TextBlock Text="{Binding Reading}"/>
+<lab:Trace Height="165" Data="{Binding Points}"/>
+<TextBlock>Visible samples (10–240)</TextBlock>
+<Slider Minimum="10" Maximum="240" Value="{Binding Window}"/>
+<Button Command="{Binding ExportCommand}">Export latest 1,000 samples</Button>
+</StackPanel>
+<StackPanel Grid.Column="1" Spacing="10">
+<TextBlock>Grid width · conductivity (W/m·K)</TextBlock>
+<StackPanel Orientation="Horizontal" Spacing="10">
+<NumericUpDown Minimum="9" Maximum="129" Value="{Binding GridSize}"/>
+<NumericUpDown Minimum="1" Maximum="500" Value="{Binding Conductivity}"/>
+<Button Command="{Binding StartCommand}">Start</Button><Button Command="{Binding StopCommand}">Stop</Button>
+</StackPanel>
+<TextBlock Text="{Binding Progress}"/>
+<Button Command="{Binding BrowseCommand}">Refresh run history</Button>
+<ComboBox ItemsSource="{Binding Runs}" SelectedItem="{Binding Chosen}" HorizontalAlignment="Stretch"/>
+<Button Command="{Binding InspectCommand}">Load latest frame</Button>
+<lab:Trace Height="260" Map="True" Data="{Binding Grid}"/>
+</StackPanel></Grid>
+<TextBlock TextWrapping="Wrap" Text="{Binding Message}"/>
+</StackPanel></ScrollViewer></Window>
